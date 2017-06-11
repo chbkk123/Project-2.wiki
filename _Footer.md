@@ -1,6 +1,6 @@
 ## Who am I
 
-Jegnag Choi
+Jegnag Choi (최 제강)
 
 Hanyang Univ. 2013043014
 
