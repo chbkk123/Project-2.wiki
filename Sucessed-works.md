@@ -21,24 +21,22 @@
                 'color': random.randint(0, len(COLORS)-1)}</code></pre>
 
 ## 화면
-![](http://postfiles2.naver.net/MjAxNzA2MTFfMjYx/MDAxNDk3MTc0ODY3NDM1.GOrFccTGAEG_AWRxLY6IbK1JrhM6OS0ZrPDc6ZteymUg.PWN8Act0MouTOvwSO2Mky1EMSqkkf6VeHoMa5oXE1-8g.PNG.chbkk123/%EC%BA%A1%EC%B2%982.PNG?type=w3)
+![](http://postfiles10.naver.net/MjAxNzA2MTFfMjgw/MDAxNDk3MTg2MjkxMDE3.XL0WgSihYfDgXCaCbPADsehh3VIQk_dmUiaToNlAnOYg.w_POdAodc1LvNgHaFt3bvW68ee_PxJ_kAs-8WOY9aVIg.PNG.chbkk123/%EC%BA%A1%EC%B2%985.PNG?type=w3)
 
 ### 점수
 * 현재 점수를 우측 상단에 표기합니다.
-
 ### 레벨
 * 현재 레벨을 우측 상단, 점수 아래에 표기합니다.
-
 ### 안내 문구
 * `Press P to pause` 라는 문구로 게임을 일시정지하기 위한 키를 알려줍니다.
-
 ### 다음 블록
 * 다음에 떨어질 블록을 좌측 상단에 표기합니다.
-
 ### 저장된 블록(홀드)
 * 홀드에 저장된 블록을 좌측 상단, 다음 블록 아래에 표기합니다.
 * 저장된 블록이 없다면 블록은 표기되지 않습니다.
 * S를 눌러서 블록을 홀드에 저장할 수 있습니다.
+### Tetris!
+ 테트리스 게임에서 한번에 4줄을 지우는 것을 테트리스라고 부릅니다. 그래서 테트리스를 성공한 경우 화면 상단에 테`Tetris!`라는 축하 문구를 띄웁니다
 
 
 ## 레벨
