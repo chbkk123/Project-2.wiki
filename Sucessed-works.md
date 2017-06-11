@@ -1,6 +1,24 @@
 ## 시작 화면
 ![](http://postfiles16.naver.net/MjAxNzA2MTFfODgg/MDAxNDk3MTc0ODY3MTM0.qjOj004Ex0nZ0EyN04eZpYFexiYEfJq6G1WuHyffFFcg.mYaoM4NOWs6HANY-XWDsDuR23dt8SYPn3bfYwG7Eimog.PNG.chbkk123/%EC%BA%A1%EC%B2%98.PNG?type=w3)
 ## 블럭 무작위 생성
+ 7개의 테트리미노중 하나를 무작위로 생성하고, 그 색을 BLUE, GREEN, RED, YELLOW 중 하나를 무작위로 선택해서 새 블럭을 생성합니다.
+<pre><code>COLORS      = (     BLUE,      GREEN,      RED,      YELLOW) </code></pre>
+
+<pre><code>PIECES = {'S': S_SHAPE_TEMPLATE,
+          'Z': Z_SHAPE_TEMPLATE,
+          'J': J_SHAPE_TEMPLATE,
+          'L': L_SHAPE_TEMPLATE,
+          'I': I_SHAPE_TEMPLATE,
+          'O': O_SHAPE_TEMPLATE,
+          'T': T_SHAPE_TEMPLATE}</code></pre>
+
+<pre><code>def getNewPiece():
+    shape = random.choice(list(PIECES.keys()))
+    newPiece = {'shape': shape,
+                'rotation': random.randint(0, len(PIECES[shape]) - 1),
+                'x': int(BOARDWIDTH / 2) - int(TEMPLATEWIDTH / 2),
+                'y': -2,
+                'color': random.randint(0, len(COLORS)-1)}</code></pre>
 
 ## 화면
 ![](http://postfiles2.naver.net/MjAxNzA2MTFfMjYx/MDAxNDk3MTc0ODY3NDM1.GOrFccTGAEG_AWRxLY6IbK1JrhM6OS0ZrPDc6ZteymUg.PWN8Act0MouTOvwSO2Mky1EMSqkkf6VeHoMa5oXE1-8g.PNG.chbkk123/%EC%BA%A1%EC%B2%982.PNG?type=w3)
