@@ -22,7 +22,16 @@
 
 ## 화면
 ![](http://postfiles2.naver.net/MjAxNzA2MTFfMjYx/MDAxNDk3MTc0ODY3NDM1.GOrFccTGAEG_AWRxLY6IbK1JrhM6OS0ZrPDc6ZteymUg.PWN8Act0MouTOvwSO2Mky1EMSqkkf6VeHoMa5oXE1-8g.PNG.chbkk123/%EC%BA%A1%EC%B2%982.PNG?type=w3)
+
 ## 레벨
+ 현재 점수에 따라서 게임 레벨이 정해지고, 그 레벨에 따라서 블럭이 떨어지는 속도가 정해집니다. 점수 150점마다 레벨이 1씩 올라가게 됩니다.
+<pre><code>level, fallFreq = calculateLevelAndFallFreq(score)</code></pre>
+
+<pre><code>def calculateLevelAndFallFreq(score):
+    level = int(score / 150) + 1
+    fallFreq = 0.27 - (level * 0.02)
+    return level, fallFreq </code></pre>
+
 
 ## 블럭 이동/회전 제한
 
