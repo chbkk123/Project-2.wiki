@@ -156,36 +156,47 @@
 
 ## 배경음악 / 효과음
  타이틀 화면, 게임 진행 중, 게임 오버 시 재생되는 3개의 배경 음악과 블럭 회전, 블럭 쌓음, 블럭 저장, 블럭 저장 실패, 일시 정지, 1줄 지움, 2줄 지움, 3줄 지움, 4줄 지움의 각각의 상황에 따라 재생되는 9개의 효과음이 포함되어 있습니다.
+
 ### 배경음
 <pre><code>pygame.mixer.music.load('Music/title.mid') </code></pre>
 <pre><code>pygame.mixer.music.load('Music/game.mid')</code></pre>
 <pre><code>pygame.mixer.music.load('Music/gameover.mp3') </code></pre>
 
+
 ### 효과음
+ 블럭 회전
 <pre><code>efeffect = pygame.mixer.Sound('Sound/swap.wav')
 effect.set_volume(.3)
 effect.play()code></pre>
+ 블럭 쌓음
 <pre><code>effect = pygame.mixer.Sound('Sound/down.wav')
 effect.set_volume(.3)
 effect.play()</code></pre>
+ 블럭 저장
 <pre><code>effect = pygame.mixer.Sound('Sound/save.wav')
 effect.set_volume(.3)
 effect.play()</code></pre>
+ 블럭 저장 실패
 <pre><code>effect = pygame.mixer.Sound('Sound/aldsave.wav')
 effect.set_volume(.3)
 effect.play()</code></pre>
+ 일시정지
 <pre><code>effect = pygame.mixer.Sound('Sound/pause.wav')
 effect.set_volume(.3)
 effect.play()</code></pre>
+ 1줄 지움
 <pre><code>effect = effect = pygame.mixer.Sound('Sound/1line.wav')
 effect.set_volume(.3)
 effect.play()</code></pre>
+ 2줄 지움
 <pre><code>effect = pygame.mixer.Sound('Sound/2line.wav')
  effect.set_volume(.3)
 effect.play()</code></pre>
+ 3줄 지움
 <pre><code>effect = pygame.mixer.Sound('Sound/3line.wav')
 effect.set_volume(.3)
 effect.play()</code></pre>
+ 4줄 지움(테트리스)
 <pre><code>effect = pygame.mixer.Sound('Sound/tetris.wav')
 effect.set_volume(.3)
 effect.play()</code></pre>
