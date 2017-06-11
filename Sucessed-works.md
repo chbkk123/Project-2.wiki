@@ -1,0 +1,17 @@
+## 시작 화면
+![](http://postfiles16.naver.net/MjAxNzA2MTFfODgg/MDAxNDk3MTc0ODY3MTM0.qjOj004Ex0nZ0EyN04eZpYFexiYEfJq6G1WuHyffFFcg.mYaoM4NOWs6HANY-XWDsDuR23dt8SYPn3bfYwG7Eimog.PNG.chbkk123/%EC%BA%A1%EC%B2%98.PNG?type=w3)
+## 블럭 무작위 생성
+
+## 화면
+![](http://postfiles2.naver.net/MjAxNzA2MTFfMjYx/MDAxNDk3MTc0ODY3NDM1.GOrFccTGAEG_AWRxLY6IbK1JrhM6OS0ZrPDc6ZteymUg.PWN8Act0MouTOvwSO2Mky1EMSqkkf6VeHoMa5oXE1-8g.PNG.chbkk123/%EC%BA%A1%EC%B2%982.PNG?type=w3)
+## 레벨
+
+## 블럭 이동/회전 제한
+
+## 블럭 저장(홀드)
+
+## 일시 정지
+
+## 꼭대기에 도달하면 게임 오버
+
+## 배경음악 / 효과음
