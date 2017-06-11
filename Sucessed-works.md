@@ -23,6 +23,24 @@
 ## 화면
 ![](http://postfiles2.naver.net/MjAxNzA2MTFfMjYx/MDAxNDk3MTc0ODY3NDM1.GOrFccTGAEG_AWRxLY6IbK1JrhM6OS0ZrPDc6ZteymUg.PWN8Act0MouTOvwSO2Mky1EMSqkkf6VeHoMa5oXE1-8g.PNG.chbkk123/%EC%BA%A1%EC%B2%982.PNG?type=w3)
 
+### 점수
+* 현재 점수를 우측 상단에 표기합니다.
+
+### 레벨
+* 현재 레벨을 우측 상단, 점수 아래에 표기합니다.
+
+### 안내 문구
+* `Press P to pause` 라는 문구로 게임을 일시정지하기 위한 키를 알려줍니다.
+
+### 다음 블록
+* 다음에 떨어질 블록을 좌측 상단에 표기합니다.
+
+### 저장된 블록(홀드)
+* 홀드에 저장된 블록을 좌측 상단, 다음 블록 아래에 표기합니다.
+* 저장된 블록이 없다면 블록은 표기되지 않습니다.
+* S를 눌러서 블록을 홀드에 저장할 수 있습니다.
+
+
 ## 레벨
  현재 점수에 따라서 게임 레벨이 정해지고, 그 레벨에 따라서 블럭이 떨어지는 속도가 정해집니다. 점수 150점마다 레벨이 1씩 올라가게 됩니다.
 <pre><code>level, fallFreq = calculateLevelAndFallFreq(score)</code></pre>
