@@ -6,6 +6,30 @@ Tetris made with pygame
 
 [실행 영상](https://youtu.be/ZzF_0WL0gog)
 
+
+## [게임 진행](https://github.com/chbkk123/Project-2/wiki/How-to-Play)
+# 조작법
+
+| 명령  | 버튼 |
+| :------------ | -----------: |
+| 좌로 이동 | ← |
+| 우로 이동 | → |
+| 회전 | ↑ |
+| 빠르게 추락 | ↓ |
+| 완전히 떨어뜨리기 | Space |
+| 일시정지 | P |
+| 게임 종료 | ESC |
+
+# 점수 계산
+
+| 행동 | 점수 |
+|:----- |-----:|
+| 블럭 추락 | 5점 |
+| 줄 완성 | 줄당 10점 |
+| 테트리스 달성 | 추가 60점 |
+
+
+
 ## 동작
 * [시작 화면](https://github.com/chbkk123/Project-2/wiki/Sucessed-works#%EC%8B%9C%EC%9E%91-%ED%99%94%EB%A9%B4)
 * [블럭 무작위 생성](https://github.com/chbkk123/Project-2/wiki/Sucessed-works#%EB%B8%94%EB%9F%AD-%EB%AC%B4%EC%9E%91%EC%9C%84-%EC%83%9D%EC%84%B1)
