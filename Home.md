@@ -7,8 +7,8 @@ Tetris made with pygame
 [실행 영상](https://youtu.be/ZzF_0WL0gog)
 
 
-## [게임 진행](https://github.com/chbkk123/Project-2/wiki/How-to-Play)
-# 조작법
+## 게임 진행
+### 조작법
 
 | 명령  | 버튼 |
 | :------------ | -----------: |
@@ -19,14 +19,8 @@ Tetris made with pygame
 | 완전히 떨어뜨리기 | Space |
 | 일시정지 | P |
 | 게임 종료 | ESC |
+자세한 내용은 [이곳](https://github.com/chbkk123/Project-2/wiki/How-to-Play)
 
-# 점수 계산
-
-| 행동 | 점수 |
-|:----- |-----:|
-| 블럭 추락 | 5점 |
-| 줄 완성 | 줄당 10점 |
-| 테트리스 달성 | 추가 60점 |
 
 
 
