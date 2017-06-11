@@ -34,6 +34,37 @@
 
 
 ## 블럭 이동/회전 제한
+ 블럭이 게임판의 좌/우 벽에 도달하면 벽을 넘어서 이동하거나 벽을 뚫고 회전할 수 없도록 제한합니다.
+<pre><code>if (event.key == K_LEFT) and isValidPosition(board, fallingPiece, adjX=-1):
+    fallingPiece['x'] -= 1
+    movingLeft = True
+    movingRight = False
+    lastMoveSidewaysTime = time.time() 
+elif (event.key == K_RIGHT) and isValidPosition(board, fallingPiece, adjX=1):
+    fallingPiece['x'] += 1
+    movingRight = True
+    movingLeft = False
+    lastMoveSidewaysTime = time.time()
+elif (event.key == K_UP):
+    fallingPiece['rotation'] = (fallingPiece['rotation'] + 1) % len(PIECES[fallingPiece['shape']])
+    if not isValidPosition(board, fallingPiece):
+    fallingPiece['rotation'] = (fallingPiece['rotation'] - 1) % len(PIECES[fallingPiece['shape']])
+                effect = pygame.mixer.Sound('Sound/swap.wav')
+                effect.set_volume(.3)
+                effect.play()</code></pre>
+
+<pre><code>def isValidPosition(board, piece, adjX=0, adjY=0):
+    for x in range(TEMPLATEWIDTH):
+        for y in range(TEMPLATEHEIGHT):
+            isAboveBoard = y + piece['y'] + adjY < 0
+            if isAboveBoard or PIECES[piece['shape']][piece['rotation']][y][x] == BLANK:
+                continue
+            if not isOnBoard(x + piece['x'] + adjX, y + piece['y'] + adjY):
+                return False
+            if board[x + piece['x'] + adjX][y + piece['y'] + adjY] != BLANK:
+                return False
+    return True</code></pre>
+
 
 ## 블럭 저장(홀드)
 
