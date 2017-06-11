@@ -35,23 +35,24 @@
 
 ## 블럭 이동/회전 제한
  블럭이 게임판의 좌/우 벽에 도달하면 벽을 넘어서 이동하거나 벽을 뚫고 회전할 수 없도록 제한합니다.
-<pre><code>if (event.key == K_LEFT) and isValidPosition(board, fallingPiece, adjX=-1):
-    fallingPiece['x'] -= 1
-    movingLeft = True
-    movingRight = False
-    lastMoveSidewaysTime = time.time() 
-elif (event.key == K_RIGHT) and isValidPosition(board, fallingPiece, adjX=1):
-    fallingPiece['x'] += 1
-    movingRight = True
-    movingLeft = False
-    lastMoveSidewaysTime = time.time()
-elif (event.key == K_UP):
-    fallingPiece['rotation'] = (fallingPiece['rotation'] + 1) % len(PIECES[fallingPiece['shape']])
-    if not isValidPosition(board, fallingPiece):
-    fallingPiece['rotation'] = (fallingPiece['rotation'] - 1) % len(PIECES[fallingPiece['shape']])
-                effect = pygame.mixer.Sound('Sound/swap.wav')
-                effect.set_volume(.3)
-                effect.play()</code></pre>
+<pre><code>                if (event.key == K_LEFT) and isValidPosition(board, fallingPiece, adjX=-1):
+                    fallingPiece['x'] -= 1
+                    movingLeft = True
+                    movingRight = False
+                    lastMoveSidewaysTime = time.time()
+                elif (event.key == K_RIGHT) and isValidPosition(board, fallingPiece, adjX=1):
+                    fallingPiece['x'] += 1
+                    movingRight = True
+                    movingLeft = False
+                    lastMoveSidewaysTime = time.time()
+
+                elif (event.key == K_UP):
+                    fallingPiece['rotation'] = (fallingPiece['rotation'] + 1) % len(PIECES[fallingPiece['shape']])
+                    if not isValidPosition(board, fallingPiece):
+                        fallingPiece['rotation'] = (fallingPiece['rotation'] - 1) % len(PIECES[fallingPiece['shape']])
+                    effect = pygame.mixer.Sound('Sound/swap.wav')
+                    effect.set_volume(.3)
+                    effect.play()code></pre>
 
 <pre><code>def isValidPosition(board, piece, adjX=0, adjY=0):
     for x in range(TEMPLATEWIDTH):
@@ -67,9 +68,125 @@ elif (event.key == K_UP):
 
 
 ## 블럭 저장(홀드)
+ S키를 누르면, 현재 떨어지는 블록을 빼내서 홀드에 저장합니다. 홀드가 비어있을때 처음으로 저장하면 떨어지는 블록이 저장되고 다음 블록이 떨어지게 되지만, 그 이후 홀드에 블록에 저장되어있을때 S를 누르면, 현재 떨어지는 블록과 홀드에 저장된 블록을 서로 맞바꿉니다.
+
+ 단, 한 번 블럭을 홀드에 저장하면, 맞바뀌어 새로 떨어지는 블록이 쌓이고 다음 블록으로 넘어가기 전까지 다시 홀드에 블록을 저장할 수 없습니다.
+<pre><code>savedPiece = None
+    tempPiece = None
+    saveOnce = False</code></pre>
+
+<pre><code>                elif event.key == K_s:
+                    if saveOnce == False:
+                        effect = pygame.mixer.Sound('Sound/save.wav')
+                        effect.set_volume(.3)
+                        effect.play()
+                    else:
+                        effect = pygame.mixer.Sound('Sound/aldsave.wav')
+                        effect.set_volume(.3)
+                        effect.play()
+                    if savedPiece == None and saveOnce == False:
+                        savedPiece = fallingPiece
+                        fallingPiece = None
+                        saveOnce = True
+                        break
+                    elif savedPiece != None and saveOnce == False:
+                        tempPiece = savedPiece
+                        savedPiece = fallingPiece
+                        fallingPiece = tempPiece
+                        saveOnce = True
+                        tempPiece = None
+                        fallingPiece['y'] = -2
+                        fallingPiece['x'] = int(BOARDWIDTH / 2) - int(TEMPLATEWIDTH / 2)
+                        level, fallFreq = calculateLevelAndFallFreq(score)
+                        break</code></pre>
 
 ## 일시 정지
+ 게임 도중 P를 누르면, 게임을 일시정지합니다. 이때 재생되고있던 배경음악이 멈춥니다. 일시정지 중 아무 자판이나 누르면 게임이 다시 재개되고 배경음악이 처음부터 재생됩니다.
+<pre><code>                elif event.key == K_p:        
+                    showTextScreen('Paused')  
+                    pygame.mixer.music.load('Music/game.mid') 
+                    pygame.mixer.music.play(-1,0.0)</code></pre>
+
+<pre><code>def showTextScreen(text):
+    if text == 'Paused':
+        pygame.mixer.music.stop()
+        effect = pygame.mixer.Sound('Sound/pause.wav')
+        effect.set_volume(.3)
+        effect.play()
+    
+    titleSurf, titleRect = makeTextObjs(text, BIGFONT, TEXTSHADOWCOLOR)
+    titleRect.center = (int(WINDOWWIDTH / 2), int(WINDOWHEIGHT / 2))
+    DISPLAYSURF.blit(titleSurf, titleRect)
+
+    titleSurf, titleRect = makeTextObjs(text, BIGFONT, TEXTCOLOR)
+    titleRect.center = (int(WINDOWWIDTH / 2) - 3, int(WINDOWHEIGHT / 2) - 3)
+    DISPLAYSURF.blit(titleSurf, titleRect)
+
+    pressKeySurf, pressKeyRect = makeTextObjs('Press a key to play.', BASICFONT, TEXTCOLOR)
+    pressKeyRect.center = (int(WINDOWWIDTH / 2), int(WINDOWHEIGHT / 2) + 100)
+    DISPLAYSURF.blit(pressKeySurf, pressKeyRect)
+
+    while checkForKeyPress() == None:
+        pygame.display.update()
+        FPSCLOCK.tick()
+</code></pre>
 
 ## 꼭대기에 도달하면 게임 오버
+ 블럭이 쌓이다가 보드의 꼭대기에 도달하면, 게임이 끝나고 게임 오버 되었다는 메세지를 띄워줍니다. 이때 아무 자판이나 누르면 게임을 재개합니다.
+<pre><code>    while True:
+
+        runGame()
+        pygame.mixer.music.stop() 
+        pygame.mixer.music.load('Music/gameover.mp3') 
+        pygame.mixer.music.play(1,0.0) 
+        showTextScreen('Game Over')</code></pre>
+<pre><code>def runGame():
+    ...
+    ...
+    while True: #게임이 실행됨
+        if fallingPiece == None: 
+            fallingPiece = nextPiece
+            nextPiece = getNewPiece()
+            lastFallTime = time.time()# 떨어지는 블럭이 없으면 다음 블럭을 떨어뜨리고 다음 블럭을 생성
+
+            if not isValidPosition(board, fallingPiece): #블럭이 보드를 벗어나면 게임을 종료 
+                return
+    ...
+    ...</code></pre>
 
 ## 배경음악 / 효과음
+ 타이틀 화면, 게임 진행 중, 게임 오버 시 재생되는 3개의 배경 음악과 블럭 회전, 블럭 쌓음, 블럭 저장, 블럭 저장 실패, 일시 정지, 1줄 지움, 2줄 지움, 3줄 지움, 4줄 지움의 각각의 상황에 따라 재생되는 9개의 효과음이 포함되어 있습니다.
+### 배경음
+<pre><code>pygame.mixer.music.load('Music/title.mid') </code></pre>
+<pre><code>pygame.mixer.music.load('Music/game.mid')</code></pre>
+<pre><code>pygame.mixer.music.load('Music/gameover.mp3') </code></pre>
+
+### 효과음
+<pre><code>efeffect = pygame.mixer.Sound('Sound/swap.wav')
+effect.set_volume(.3)
+effect.play()code></pre>
+<pre><code>effect = pygame.mixer.Sound('Sound/down.wav')
+effect.set_volume(.3)
+effect.play()</code></pre>
+<pre><code>effect = pygame.mixer.Sound('Sound/save.wav')
+effect.set_volume(.3)
+effect.play()</code></pre>
+<pre><code>effect = pygame.mixer.Sound('Sound/aldsave.wav')
+effect.set_volume(.3)
+effect.play()</code></pre>
+<pre><code>effect = pygame.mixer.Sound('Sound/pause.wav')
+effect.set_volume(.3)
+effect.play()</code></pre>
+<pre><code>effect = effect = pygame.mixer.Sound('Sound/1line.wav')
+effect.set_volume(.3)
+effect.play()</code></pre>
+<pre><code>effect = pygame.mixer.Sound('Sound/2line.wav')
+ effect.set_volume(.3)
+effect.play()</code></pre>
+<pre><code>effect = pygame.mixer.Sound('Sound/3line.wav')
+effect.set_volume(.3)
+effect.play()</code></pre>
+<pre><code>effect = pygame.mixer.Sound('Sound/tetris.wav')
+effect.set_volume(.3)
+effect.play()</code></pre>
+
