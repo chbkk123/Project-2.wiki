@@ -12,4 +12,4 @@
 [Plans](https://github.com/chbkk123/Project-2/wiki/Plans)
 
 ## 기타
-[Resources]
+[Resources](https://github.com/chbkk123/Project-2/wiki/Resources)
