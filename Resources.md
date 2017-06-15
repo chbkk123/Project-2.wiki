@@ -5,4 +5,4 @@
 * [freesans](http://www.fonts2u.com/free-sans.font)
 
 ## 음악
- Google search "Sound Effect"
+ [Puyopuyo Fever Sound Resources](https://www.sounds-resource.com/ds_dsi/puyopopfever/sound/46/)
