@@ -1,7 +1,7 @@
 ## 개요
 [Home](https://github.com/chbkk123/Project-2/wiki)
 
-[How to Play](https://github.com/chbkk123/Project-2/wiki)
+[How to Play](https://github.com/chbkk123/Project-2/wiki/How-to-Play)
 
 ## 기능
 [Sucessed Works](https://github.com/chbkk123/Project-2/wiki/Sucessed-works)
